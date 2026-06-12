@@ -1,0 +1,6 @@
+{
+  "name": "Smart Hotspot",
+  "description": "Real-time captive portal consent database with admin analytics dashboard and dynamic client simulators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Database Cluster Instance
+  postgres_database:
+    image: postgres:15-alpine
+    container_name: hotspot_database_engine
+    restart: always
+    environment:
+      POSTGRES_DB: hotspot_manager_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: root_database_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_volume:/var/lib/postgresql/data
+      - ../backend/db.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d hotspot_manager_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Node.js backend Gateway API & Websocket Server
+  gateway_api_service:
+    build:
+      context: ../backend
+      dockerfile: ../docker/Dockerfile
+    container_name: hotspot_gateway_server
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      DATABASE_URL: postgresql://admin:root_database_secure_password@postgres_database:5432/hotspot_manager_db
+      JWT_SECRET: super_secure_portal_jwt_token_key
+      DB_SSL: "false"
+    depends_on:
+      postgres_database:
+        condition: service_healthy
+
+volumes:
+  pgdata_volume:
+    driver: local

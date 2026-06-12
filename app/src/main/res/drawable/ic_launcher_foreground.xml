@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Center of canvas is (54, 54) -->
+    <!-- Brand Wi-Fi Dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,74A6,6 0 1,1 54,62A6,6 0 1,1 54,74" />
+    <!-- Wi-Fi Inner Arc -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40.2,54.2 a 19.5,19.5 0 0,1 27.6,0 l -4.2,4.2 a 13.5,13.5 0 0,0 -19.2,0 z" />
+    <!-- Wi-Fi Outer Arc -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28.9,42.9 a 35.5,35.5 0 0,1 50.2,0 l -4.2,4.2 a 29.5,29.5 0 0,0 -41.8,0 z" />
+    <!-- Wi-Fi Broadcast Ring -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M17.6,31.6 a 51.5,51.5 0 0,1 72.8,0 l -4.2,4.2 a 45.5,45.5 0 0,0 -64.4,0 z" />
+</vector>
